@@ -8,9 +8,10 @@
 | [openai/openai-node](https://github.com/openai/openai-node) | OpenAI 官方 Node/TS SDK（兼容 DeepSeek） | 2 |
 | [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | LLM 学习路线（走 The LLM Engineer 分支，概念与语言无关） | 2 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | Prompt 工程指南 | 2 |
-| [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs) | Agent 编排框架 JS 版（前端栈推荐） | 4 |
-| [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) | Agent 学习路线 + Project Ladder 分级项目（Python 版，看懂思路即可） | 4 |
-| [datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe) | 大模型应用开发教程（Python，选看） | 2 |
+| [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs) | Agent 编排框架 JS 版（前端栈推荐） | 7 |
+| [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) | Agent 学习路线 + Project Ladder 分级项目（Python 版，看懂思路即可） | 6–8 |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | MCP 官方示例服务器集合 | 8 |
+| [datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe) | 大模型应用开发教程（Python，选看） | 4 |
 
 ## Bilibili（中文课程）
 
@@ -39,8 +40,13 @@
 | 工具 | 用途 |
 |------|------|
 | Node.js v24 + TypeScript | 全部实操项目的技术栈（前端背景直接复用） |
-| DeepSeek API（OpenAI Node SDK 调用） | 阶段 2–4 实操主力 |
+| Next.js / Tailwind / shadcn-ui | 旗舰项目 ai-lab 的全栈框架 |
+| Prisma + SQLite → Neon Postgres | 数据层（W5 接入，W10 上云） |
+| Auth.js | GitHub 登录鉴权 |
+| Vercel | 部署上线（阶段 4） |
+| DeepSeek API（OpenAI Node SDK 调用） | 聊天/Agent 主力模型 |
 | 智谱 GLM / 通义 API | 免费 embedding 额度（RAG 用，DeepSeek 无 embedding 接口） |
-| Dify / 扣子 Coze | 阶段 4 Agent 低代码开发 |
-| Next.js | 阶段 3/4 可交互 Demo 与作品集呈现 |
-| 墨刀 / 即时设计 | 阶段 3 原型 |
+| LangGraph.js | Agent 编排框架（W7） |
+| Dify / 扣子 Coze | 低代码 Agent 平台对比（W7） |
+| MCP（Model Context Protocol） | Agent 工具协议（W8） |
+| 墨刀 / 即时设计 | 原型绘制 |

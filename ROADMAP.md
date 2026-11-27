@@ -1,138 +1,150 @@
-# 12 周 AI 产品学习路线图
+# 12 周 AI 产品学习路线图（v2 · 前端技术栈版）
 
-> 定位：有技术背景，产品思维与动手能力兼顾，每天 2 小时+。
-> 资源来源：GitHub（文档/代码）、Bilibili（中文课程）、YouTube（英文前沿，需自备访问方式）。
+> **定位**：以 AI 产品为主线，全栈开发与 Agent 开发为两大技能副线。
+> **学习方式**：所有动手任务围绕一个不断进化的旗舰项目 `projects/ai-lab/`（全栈 AI 知识库助手）逐周叠加能力，12 周后它就是你作品集的核心项目。
+> **每日节奏**：40 min 课程/阅读 → 60 min 动手 → 20 min 日志 + 提交。
+
+## 三条学习线
+
+| 线 | 角色 | 内容 |
+|----|------|------|
+| **产品线**（主线） | 决定"做什么、为什么" | AI 认知、案例拆解、PRD、评测体系、成本意识、作品集 |
+| **全栈线**（副线） | 决定"怎么交付 Demo" | Next.js → 流式 UI → 数据库/鉴权 → 部署上线 |
+| **Agent 线**（副线） | 决定"AI 能力怎么编排" | Prompt → RAG → function calling → 手写 Agent → LangGraph.js/Dify → MCP |
+
+## 旗舰项目：ai-lab（AI 知识库助手）
+
+一个全栈应用，每周叠加一个真实产品能力：
+
+```
+W1-2  流式聊天（DeepSeek API + Next.js）
+W3-4  + Prompt 控制台 / + 文档上传 RAG 问答
+W5    + 多用户 / 对话历史 / 用量统计
+W6-7  + Agent（工具调用 → 手写 loop → LangGraph.js）
+W8    + MCP / 评测体系 / 拒答与降级
+W9-10 + 埋点 / 部署公网 / Landing Page + Demo 视频
+```
 
 ## 阶段总览
 
-| 阶段 | 周 | 日期 | 主题 | 核心产出 |
-|------|----|------|------|----------|
-| 0 | — | 11/27 | 准备 | 环境就绪、API Key |
-| 1 | W1–W2 | 11/27–12/10 | AI 产品认知与方法论 | 术语表 + 10 个产品案例拆解 |
-| 2 | W3–W4 | 12/11–12/24 | 技术底座：LLM / Prompt / RAG | 可运行的 LLM Demo |
-| 3 | W5–W7 | 12/25–01/14 | AI 产品设计方法 | 完整 AI 产品 PRD + 原型 |
-| 4 | W8–W10 | 01/15–02/04 | Agent 与产品实战 | 可演示的 Agent MVP |
-| 5 | W11–W12 | 02/05–02/18 | 战略、作品集与求职 | 作品集 + 复盘文章 |
+| 阶段 | 日期 | 主题 | 阶段验收（里程碑） |
+|------|------|------|----------|
+| 0 | 11/27 | 环境准备 | ✅ 已完成 |
+| 1 | 11/27–12/10 | AI 产品认知 + 全栈起步 | 公网级聊天应用：流式 + 多轮 |
+| 2 | 12/11–12/24 | Prompt 工程 + RAG | 知识库问答 + 评测集 v1（≥10 题，准确率 ≥70%）|
+| 3 | 12/25–01/14 | 全栈产品化 + 手写 Agent | 多用户系统 + 能调用工具的 Agent |
+| 4 | 01/15–02/04 | Agent 框架 + 评测 + 部署上线 | 公网可访问的产品 + 完整评测报告 |
+| 5 | 02/05–02/18 | 作品集与求职 | 作品集 + 3 篇复盘 + 面试自测 |
 
 ---
 
-## 阶段 0：准备（1 天）
+## 阶段 1：AI 产品认知 + 全栈起步（Day 1–14）
 
-- [x] Node.js 环境确认（已有 v24.18.0，前端技术栈直接复用；Python 只需"能看懂示例代码"的阅读级，不用专门学）
-- [x] 申请至少一个大模型 API Key（DeepSeek，已配置验证）
-- [x] 注册 Dify 或扣子（Coze）账号（阶段 4 要用）
-- [x] 本仓库初始化完成，能正常 commit
+**产品视角的问题**：AI 应用和传统应用的核心体验差异是什么？（答案藏在"流式输出""不确定性""上下文"里，这一阶段你自己会发现）
 
----
+**产品线**
+- 《全网最详细的 AI 入门课：58 个 AI 术语》（B站：亚里今天也要AI）
+- 《硅谷产品经理｜最全 AI 产品战略【中文版】》（B站：小戴没得觉睡，7 课时）
+- [archlizheng/AIPM-Wiki](https://github.com/archlizheng/AIPM-Wiki)：「00 学习路线」「01 AI 基础知识」「案例拆解」
 
-## 阶段 1：AI 产品认知与产品方法论（W1–W2）
+**全栈线**
+- [Next.js 官方教程](https://nextjs.org/learn)（App Router，有前端基础半天能过）
+- 选看：《小白都能学的 AI 编程实战》（B站：程序员鱼皮）
 
-**目标**：知道 AI 产品经理在做什么、能力模型是什么、行业有哪些典型产品与岗位方向。
-
-**课程（B站为主）**
-- 《硅谷产品经理｜最全 AI 产品战略【中文版】》— UP：小戴没得觉睡（共 7 课时，产品战略视角）
-- 《全网最详细的 AI 入门课：一期视频搞懂 58 个 AI 术语》— UP：亚里今天也要AI（229 万播放，建立术语体系）
-- 《从 LLM 到 Agent Skill，一期视频带你打通底层逻辑》— UP：马克的技术工作坊
-
-**GitHub 文档**
-- [archlizheng/AIPM-Wiki](https://github.com/archlizheng/AIPM-Wiki) — 读「00 学习路线」「01 AI 基础知识」「案例拆解」三个板块
-
-**YouTube（选看，英文）**
-- AI Product Management Roadmap 2025（Daniel / Coconote 有文字稿）
-
-**任务**
-- [ ] 整理一份个人版《AI 产品术语表》（放 `notes/glossary.md`）
-- [ ] 拆解 10 个 AI 产品（如 ChatGPT、Midjourney、Cursor、Perplexity、豆包、妙鸭相机等），每个 300 字：解决了什么问题 / 技术方案 / 商业模式
-- [ ] 写一篇《我理解的 AI 产品经理》周报（放 `notes/`）
+**阶段验收**
+- [ ] `notes/glossary.md` 术语 ≥50 条（自己的话，≤2 行/条）
+- [ ] 10 个 AI 产品案例拆解 + 横向对比表（`notes/cases/`）
+- [ ] ai-lab 聊天应用：流式输出 + 多轮对话可运行
+- [ ] 一篇《我理解的 AI 产品经理》
 
 ---
 
-## 阶段 2：技术底座：LLM / Prompt / RAG（W3–W4）
+## 阶段 2：Prompt 工程 + RAG（Day 15–28）
 
-**目标**：理解 LLM 能做什么、边界在哪；掌握 Prompt 工程与 RAG 的基本原理，并能动手调用 API。
+**产品视角的问题**：用户凭什么相信 AI 的回答？（答案：可控的 Prompt + 可引用的来源 + 敢说"不知道"）
 
-**GitHub（主线，技术栈 TypeScript/Node）**
-- [openai/openai-node](https://github.com/openai/openai-node) — 官方 Node SDK，阶段 2 写 Demo 用它
-- [mlabonne/llm-course](https://github.com/mlabonne/llm-course) — 走 **The LLM Engineer** 路线（偏应用构建与部署，概念与语言无关）
-- [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) — Prompt 工程系统读物
-- [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs) — Agent 编排框架 JS 版（阶段 4 MVP 可选）
-- 选看（Python 版，看懂思路即可）：[datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe)（含 RAG 项目「茴香豆」全流程）、[datawhalechina/self-llm](https://github.com/datawhalechina/self-llm)
+**产品线**
+- 《AI 产品 PRD 文档模板拆解》（B站：互联网产品小龙虾）→ 给 ai-lab 写 PRD v1
+- 评测意识：从第一天就记录"哪些回答让我不满意"
 
-**YouTube（选看）**
-- DeepLearning.AI 短课程（YouTube 官方号）：Prompt Engineering、RAG 相关
-- AI Explained（理解前沿模型能力边界）
+**Agent/技术线**
+- [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide)：基础技巧 + 结构化输出
+- [mlabonne/llm-course](https://github.com/mlabonne/llm-course)：The LLM Engineer 路线概览（概念与语言无关）
+- RAG：embedding 概念 + 切分 + 召回；embedding 用智谱/通义免费额度（DeepSeek 无 embedding 接口）
 
-**任务**
-- [ ] 用 Node.js + OpenAI SDK（TypeScript）写一个命令行聊天 Demo（流式输出 + 多轮对话），代码放 `projects/01-llm-chat/`
-- [ ] 建立个人 Prompt 库（`notes/prompts.md`），沉淀 20 个高质量 Prompt 并分类
-- [ ] 实现一个最小 RAG：给 5 篇文档做问答（embedding 调用 + 本地向量存储），理解 embedding / 向量库 / 召回
-
----
-
-## 阶段 3：AI 产品设计方法（W5–W7）
-
-**目标**：掌握 AI 产品特有的设计方法——PRD 怎么写（意图、评测集、降级策略、成本）、人机交互、效果评估。
-
-**课程（B站）**
-- 《AI 产品 PRD 文档模板拆解：AI 产品经理到底在做什么？用智能客服串起工作流程》— UP：互联网产品小龙虾
-- 《产品经理用 AI 绘制原型 3 步走，3 分钟搞定 20 个页面》— UP：互联网产品小龙虾
-- 《产品经理的日常工作中，我都分别在用哪些 AI 工具？》— UP：PM维他命
-- 《我如何从 0 到 1 成为 AI 产品经理》— UP：oil欧呦
-
-**GitHub 文档**
-- [archlizheng/AIPM-Wiki](https://github.com/archlizheng/AIPM-Wiki) — 「案例拆解」板块精读
-
-**任务**
-- [ ] 选定一个产品方向（建议：智能客服 / 个人知识库助手 / AI 面试官），写一份完整 PRD，包含：
-  - 需求背景与用户故事
-  - 模型能力定义（意图清单、边界与降级方案）
-  - 评测集设计（≥50 条测试用例 + 评估指标）
-  - 成本估算（Token 单价 × 预估调用量）
-- [ ] 用 AI 工具产出可点击原型（墨刀/即时设计/AI 生成均可）
-- [ ] PRD 与原型放 `projects/02-prd/`
+**阶段验收**
+- [ ] `notes/prompts.md`：分类 Prompt 库 ≥20 条（含用途说明）
+- [ ] ai-lab PRD v1（背景/用户故事/功能范围/非目标）
+- [ ] RAG 问答：上传 ≥3 篇文档，回答带引用、瞎问会拒答
+- [ ] 评测集 v1：≥10 题 + 准确率记录
 
 ---
 
-## 阶段 4：Agent 与产品实战（W8–W10）
+## 阶段 3：全栈产品化 + 手写 Agent（Day 29–49）
 
-**目标**：理解 Agent 的核心机制（Loop、工具调用、规划、记忆、评测），独立做出一个可演示的 Agent 产品 MVP。
+**产品视角的问题**：Demo 和产品的差距是什么？（答案：数据持久化、用户系统、出错时的样子）
 
-**GitHub（主线）**
-- [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) — AI Agent 学习路线，含「Project Ladder」分级项目
-- 框架选其一：[langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs)（JS 版，推荐前端栈）或可视化平台 Dify / 扣子 Coze
+**全栈线**
+- Prisma + SQLite（本地）→ schema 设计：用户/会话/消息/文档
+- 鉴权：Auth.js GitHub 登录
+- 用量统计：每用户 token 计数（成本意识是 AI 产品必修课）
 
-**课程（B站）**
-- 《从 LLM 到 Agent Skill，一期视频带你打通底层逻辑》— UP：马克的技术工作坊（如阶段 1 未看）
-- Agent 产品体系搭建类教程（B站搜「AI Agent 产品经理」按最新排序筛选）
+**Agent 线**
+- function calling → 手写 tool-calling loop（TypeScript，不依赖框架）
+- 工具设计：检索知识库、计算器（体会"工具描述写不好 Agent 就调错"）
+- [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs)：重构手写 Agent + 记忆
+- Dify 把同一 Agent 搭一遍：写《代码 vs 平台》对比笔记（AI 产品的 Build vs Buy 决策）
 
-**任务**
-- [ ] 跑通 Agent-Learning-Hub 的入门项目，理解 tool calling 与 Agent loop
-- [ ] 用 LangGraph 或 Dify/Coze 实现一个 Agent MVP（如：自动调研助手 / 周报生成 Agent），放 `projects/03-agent-mvp/`
-- [ ] 为 MVP 写产品说明文档：用户价值、使用流程、技术架构、评测结果、迭代计划
-- [ ] 录一段 3 分钟 Demo 视频或 GIF 放 README
+**产品线**
+- 《产品经理用 AI 绘制原型 3 步走》（B站：互联网产品小龙虾）→ ai-lab 原型图
+
+**阶段验收**
+- [ ] 刷新页面对话历史不丢；GitHub 登录可用；设置页显示用量
+- [ ] 手写 Agent：一次对话中正确调用 ≥2 个工具，前端可见执行链路
+- [ ] LangGraph.js 重构版 + 记忆功能
+- [ ] 《代码 vs 低代码平台》对比笔记
 
 ---
 
-## 阶段 5：战略、作品集与求职（W11–W12）
+## 阶段 4：Agent 框架 + 评测 + 部署（Day 50–70）
 
-**目标**：把 12 周的积累打包成可展示的作品集，完成求职/转型准备。
+**产品视角的问题**：AI 产品怎么"上线"？（答案：评测报告、降级方案、成本数字、一个 3 分钟 Demo 视频）
 
-**YouTube / 播客（英文，选看）**
-- Aakash Gupta（aakashg.com / YouTube）— AI PM 访谈与 roadmap 内容
-- Lenny Rachitsky — 顶级产品人播客，挑 AI 相关期听
+**Agent 线**
+- MCP 概念 → 把 RAG 包成 MCP server（或接入现成 MCP 工具）
+- 记忆与规划：多步任务拆解（"调研 X 并生成周报"）
 
-**任务**
-- [ ] 整理作品集：3 个项目（LLM Demo / PRD / Agent MVP）各配一篇复盘文章
-- [ ] 更新个人 README/简历，突出「技术背景 + 产品思维」复合优势
-- [ ] 用 AIPM-Wiki 面试题库自测，模拟回答 20 题并记录弱项
-- [ ] 写一篇 12 周总结：《从 XX 到 AI 产品：我的学习复盘》
+**产品线（本阶段重点）**
+- 评测集 v2：≥50 条（正常/边界/对抗），统计准确率、拒答正确率、幻觉率
+- 成本与延迟：p50/p95 延迟、单次会话 token 成本
+- 降级方案：模型超时 → 缓存回复；检索为空 → 明确拒答
+- 用户测试：找 3 个真实用户试用，收集反馈并排优先级
+
+**全栈线**
+- 部署：Vercel + Neon（Postgres 免费版）
+- Landing Page + 3 分钟 Demo 视频
+
+**阶段验收**
+- [ ] 评测报告 v2（≥50 题，三项指标有数字）
+- [ ] 公网可访问：登录 → 聊天 → RAG → Agent 全流程可走通
+- [ ] 产品说明文档：用户价值/流程/架构/评测/路线图
+- [ ] Demo 视频（3 分钟）
+
+---
+
+## 阶段 5：作品集与求职（Day 71–84）
+
+- 作品集：ai-lab（代码+文档+视频）+ PRD 文档 + Agent 说明文档
+- 3 篇复盘文章：项目复盘 / 技术选型复盘 / 《从前端到 AI 产品》
+- 简历更新：突出"前端 + AI 产品 + 全栈交付"复合背景
+- 面试准备：[AIPM-Wiki 面试题库](https://github.com/archlizheng/AIPM-Wiki) 自测 + 模拟面试
+- 12 周总结文章
 
 ---
 
 ## 备注
 
-- **需要学 Python 吗？** 不需要。学习者为前端技术栈，实操全部用 TypeScript/Node 完成（OpenAI Node SDK、LangGraph.js、Dify）；Python 只需"看懂示例代码"的阅读级，遇到再查。
-- **前端背景的优势**：能独立产出可交互 Demo 和原型，阶段 3/4 的作品集建议用 Next.js 呈现，这是纯产品背景竞争者没有的差异化优势。
+- **Python 需要吗？** 不需要。全部实操用 TypeScript/Node；Python 示例代码看懂思路即可。
+- **每周反馈**：周日复盘时向 Kimi 说"出本周自测题"，会给你出 10 道题并批改答案。
 - **YouTube 访问**：实测当前网络直连超时，建议自备访问方式；B站有大量同源中文内容可替代。
-- **资源变动**：链接失效时在 [resources.md](resources.md) 中更新。
-- 每天的具体任务看 [TASKS.md](TASKS.md)。
+- 每天的具体任务与验收标准见 [TASKS.md](TASKS.md)。
