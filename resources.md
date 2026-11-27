@@ -5,12 +5,12 @@
 | 资源 | 说明 | 用途阶段 |
 |------|------|----------|
 | [archlizheng/AIPM-Wiki](https://github.com/archlizheng/AIPM-Wiki) | AI 产品经理入门知识库：学习路线、AI 基础、案例拆解、面试题库 | 1 / 3 / 5 |
-| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | LLM 学习路线（走 The LLM Engineer 分支） | 2 |
+| [openai/openai-node](https://github.com/openai/openai-node) | OpenAI 官方 Node/TS SDK（兼容 DeepSeek） | 2 |
+| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | LLM 学习路线（走 The LLM Engineer 分支，概念与语言无关） | 2 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | Prompt 工程指南 | 2 |
-| [datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe) | 大模型应用开发教程（含 RAG 项目） | 2 |
-| [datawhalechina/self-llm](https://github.com/datawhalechina/self-llm) | 开源大模型部署与微调（选看） | 2 |
-| [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) | Agent 学习路线 + Project Ladder 分级项目 | 4 |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent 编排框架（MVP 可选） | 4 |
+| [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs) | Agent 编排框架 JS 版（前端栈推荐） | 4 |
+| [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) | Agent 学习路线 + Project Ladder 分级项目（Python 版，看懂思路即可） | 4 |
+| [datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe) | 大模型应用开发教程（Python，选看） | 2 |
 
 ## Bilibili（中文课程）
 
@@ -38,7 +38,9 @@
 
 | 工具 | 用途 |
 |------|------|
-| DeepSeek / 通义 / OpenAI API | 阶段 2–4 实操 |
+| Node.js v24 + TypeScript | 全部实操项目的技术栈（前端背景直接复用） |
+| DeepSeek API（OpenAI Node SDK 调用） | 阶段 2–4 实操主力 |
+| 智谱 GLM / 通义 API | 免费 embedding 额度（RAG 用，DeepSeek 无 embedding 接口） |
 | Dify / 扣子 Coze | 阶段 4 Agent 低代码开发 |
+| Next.js | 阶段 3/4 可交互 Demo 与作品集呈现 |
 | 墨刀 / 即时设计 | 阶段 3 原型 |
-| HuggingFace | 模型与教程资源 |

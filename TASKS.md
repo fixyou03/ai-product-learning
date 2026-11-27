@@ -6,9 +6,9 @@
 ## 阶段 0 · 准备（11/27 周五）
 
 - [x] 初始化本仓库
-- [ ] 安装 Python 3.10+，配置 VS Code
-- [ ] 申请一个大模型 API Key（DeepSeek / 通义 / OpenAI）
-- [ ] 注册 Dify 或扣子（Coze）账号
+- [x] Node.js 环境确认（v24.18.0，前端栈直接复用；Python 不专门学）
+- [x] 申请 DeepSeek API Key 并验证调用成功（Key 存本地 .env）
+- [x] 注册 Dify（已登录）
 
 ## 第 1 周（11/27–12/03）：建立认知
 
@@ -32,19 +32,19 @@
 
 ## 第 3 周（12/11–12/17）：LLM 与 Prompt
 
-- [ ] Day 15：llm-course 的 LLM Engineer 路线入门 + 注册 HuggingFace
+- [ ] Day 15：llm-course 的 LLM Engineer 路线入门（概念与语言无关，重点是架构图）
 - [ ] Day 16：Prompt-Engineering-Guide：基础技巧（零样本/少样本/CoT）
 - [ ] Day 17：Prompt-Engineering-Guide：进阶（角色设定、结构化输出）
-- [ ] Day 18：开始写聊天 Demo（项目 01）
+- [ ] Day 18：初始化 Node.js 项目（TypeScript + openai 包），开始写聊天 Demo（项目 01）
 - [ ] Day 19：Demo 支持流式输出 + 多轮对话
 - [ ] Day 20：沉淀 Prompt 库 10 条
 - [ ] Day 21：周复盘 → `notes/weekly-03.md`
 
 ## 第 4 周（12/18–12/24）：RAG
 
-- [ ] Day 22：理解 embedding 与向量数据库概念
-- [ ] Day 23：最小 RAG：文档切分 + 入库
-- [ ] Day 24：最小 RAG：召回 + 生成问答
+- [ ] Day 22：理解 embedding 与向量数据库概念（DeepSeek 无 embedding 接口，用智谱/通义免费额度或本地模型）
+- [ ] Day 23：最小 RAG：文档切分 + 调 embedding 接口入库
+- [ ] Day 24：最小 RAG：余弦相似度召回 + 拼 Prompt 生成问答
 - [ ] Day 25：Prompt 库补到 20 条
 - [ ] Day 26：Demo 优化：引用来源展示
 - [ ] Day 27：给项目 01 写 README

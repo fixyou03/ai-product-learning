@@ -18,10 +18,10 @@
 
 ## 阶段 0：准备（1 天）
 
-- [ ] Python 环境（建议 3.10+）+ VS Code
-- [ ] 申请至少一个大模型 API Key（DeepSeek / 通义 / OpenAI 均可）
-- [ ] 注册 Dify 或扣子（Coze）账号（阶段 4 要用）
-- [ ] 本仓库初始化完成，能正常 commit
+- [x] Node.js 环境确认（已有 v24.18.0，前端技术栈直接复用；Python 只需"能看懂示例代码"的阅读级，不用专门学）
+- [x] 申请至少一个大模型 API Key（DeepSeek，已配置验证）
+- [x] 注册 Dify 或扣子（Coze）账号（阶段 4 要用）
+- [x] 本仓库初始化完成，能正常 commit
 
 ---
 
@@ -51,20 +51,21 @@
 
 **目标**：理解 LLM 能做什么、边界在哪；掌握 Prompt 工程与 RAG 的基本原理，并能动手调用 API。
 
-**GitHub（主线）**
-- [mlabonne/llm-course](https://github.com/mlabonne/llm-course) — 走 **The LLM Engineer** 路线（偏应用构建与部署）
+**GitHub（主线，技术栈 TypeScript/Node）**
+- [openai/openai-node](https://github.com/openai/openai-node) — 官方 Node SDK，阶段 2 写 Demo 用它
+- [mlabonne/llm-course](https://github.com/mlabonne/llm-course) — 走 **The LLM Engineer** 路线（偏应用构建与部署，概念与语言无关）
 - [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) — Prompt 工程系统读物
-- [datawhalechina/self-llm](https://github.com/datawhalechina/self-llm) — 开源模型部署与微调入门（选看）
-- [datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe) — 含 RAG 项目「茴香豆」全流程
+- [langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs) — Agent 编排框架 JS 版（阶段 4 MVP 可选）
+- 选看（Python 版，看懂思路即可）：[datawhalechina/LLM-Universe](https://github.com/datawhalechina/LLM-Universe)（含 RAG 项目「茴香豆」全流程）、[datawhalechina/self-llm](https://github.com/datawhalechina/self-llm)
 
 **YouTube（选看）**
 - DeepLearning.AI 短课程（YouTube 官方号）：Prompt Engineering、RAG 相关
 - AI Explained（理解前沿模型能力边界）
 
 **任务**
-- [ ] 用 API 写一个命令行聊天 Demo（流式输出 + 多轮对话），代码放 `projects/01-llm-chat/`
+- [ ] 用 Node.js + OpenAI SDK（TypeScript）写一个命令行聊天 Demo（流式输出 + 多轮对话），代码放 `projects/01-llm-chat/`
 - [ ] 建立个人 Prompt 库（`notes/prompts.md`），沉淀 20 个高质量 Prompt 并分类
-- [ ] 实现一个最小 RAG：给 5 篇文档做问答，理解 embedding / 向量库 / 召回
+- [ ] 实现一个最小 RAG：给 5 篇文档做问答（embedding 调用 + 本地向量存储），理解 embedding / 向量库 / 召回
 
 ---
 
@@ -98,7 +99,7 @@
 
 **GitHub（主线）**
 - [datawhalechina/Agent-Learning-Hub](https://github.com/datawhalechina/Agent-Learning-Hub) — AI Agent 学习路线，含「Project Ladder」分级项目
-- 框架选其一：[langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) 或可视化平台 Dify / 扣子 Coze
+- 框架选其一：[langchain-ai/langgraphjs](https://github.com/langchain-ai/langgraphjs)（JS 版，推荐前端栈）或可视化平台 Dify / 扣子 Coze
 
 **课程（B站）**
 - 《从 LLM 到 Agent Skill，一期视频带你打通底层逻辑》— UP：马克的技术工作坊（如阶段 1 未看）
@@ -130,6 +131,8 @@
 
 ## 备注
 
+- **需要学 Python 吗？** 不需要。学习者为前端技术栈，实操全部用 TypeScript/Node 完成（OpenAI Node SDK、LangGraph.js、Dify）；Python 只需"看懂示例代码"的阅读级，遇到再查。
+- **前端背景的优势**：能独立产出可交互 Demo 和原型，阶段 3/4 的作品集建议用 Next.js 呈现，这是纯产品背景竞争者没有的差异化优势。
 - **YouTube 访问**：实测当前网络直连超时，建议自备访问方式；B站有大量同源中文内容可替代。
 - **资源变动**：链接失效时在 [resources.md](resources.md) 中更新。
 - 每天的具体任务看 [TASKS.md](TASKS.md)。
