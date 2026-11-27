@@ -18,7 +18,10 @@
 | 课程 | UP 主 | 用途阶段 |
 |------|-------|----------|
 | [全网最详细的 AI 入门课：58 个 AI 术语](https://search.bilibili.com/all?keyword=AI%E5%85%A5%E9%97%A8%E8%AF%BE%2058%E4%B8%AAAI%E6%9C%AF%E8%AF%AD) | 亚里今天也要AI | 1 |
-| [硅谷产品经理｜最全 AI 产品战略【中文版】（共 7 课时）](https://search.bilibili.com/all?keyword=%E7%A1%85%E8%B0%B7%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%20AI%E4%BA%A7%E5%93%81%E6%88%98%E7%95%A5) | 小戴没得觉睡 | 1 |
+| [吴恩达《人人都能学 AI》中配版（AI for Everyone）](https://search.bilibili.com/all?keyword=%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6AI%20%E5%90%B4%E6%81%A9%E8%BE%BE) | 常青藤名校课（70 万播放，免费） | 1 |
+| [王慧文清华产品课【合集】（产品战略加餐）](https://search.bilibili.com/all?keyword=%E7%8E%8B%E6%85%A7%E6%96%87%20%E6%B8%85%E5%8D%8E%E4%BA%A7%E5%93%81%E8%AF%BE) | B站迷你股东（免费） | 1（加餐） |
+| [吴恩达《面向所有人的 AI 提示工程 2025》](https://search.bilibili.com/all?keyword=%E5%90%B4%E6%81%A9%E8%BE%BE%20AI%20Prompting%20for%20Everyone) | GPT中英字幕课程资源（免费） | 3 |
+| [吴恩达《生成式 AI 入门》国语配音版](https://search.bilibili.com/all?keyword=%E5%90%B4%E6%81%A9%E8%BE%BE%20%E7%94%9F%E6%88%90%E5%BC%8FAI%20%E5%85%A5%E9%97%A8) | GPT中英字幕课程资源（免费） | 1（选看） |
 | [从 LLM 到 Agent Skill，一期视频打通底层逻辑](https://search.bilibili.com/all?keyword=LLM%20Agent%20Skill%20%E9%A9%AC%E5%85%8B%E7%9A%84%E6%8A%80%E6%9C%AF%E5%B7%A5%E4%BD%9C%E5%9D%8A) | 马克的技术工作坊 | 1 / 4 |
 | [AI 产品 PRD 文档模板拆解（智能客服案例）](https://search.bilibili.com/all?keyword=AI%E4%BA%A7%E5%93%81PRD%E6%96%87%E6%A1%A3%E6%A8%A1%E6%9D%BF%E6%8B%86%E8%A7%A3) | 互联网产品小龙虾 | 3 |
 | [产品经理用 AI 绘制原型 3 步走](https://search.bilibili.com/all?keyword=%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%20AI%E7%BB%98%E5%88%B6%E5%8E%9F%E5%9E%8B) | 互联网产品小龙虾 | 3 |

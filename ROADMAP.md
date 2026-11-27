@@ -44,7 +44,7 @@ W9-10 + 埋点 / 部署公网 / Landing Page + Demo 视频
 
 **产品线**
 - 《全网最详细的 AI 入门课：58 个 AI 术语》（B站：亚里今天也要AI）
-- 《硅谷产品经理｜最全 AI 产品战略【中文版】》（B站：小戴没得觉睡，7 课时）
+- 吴恩达《AI for Everyone（人人都能学 AI）》中配版（B站免费，约 4.5 小时；重点看第 1–3 周：AI 能做什么 / AI 项目如何落地 / 企业 AI 战略）
 - [archlizheng/AIPM-Wiki](https://github.com/archlizheng/AIPM-Wiki)：「00 学习路线」「01 AI 基础知识」「案例拆解」
 
 **全栈线**
