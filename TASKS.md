@@ -4,15 +4,44 @@
 > **反馈**：按「验收」自测 → 写日志；push 后叫 Kimi review；周日说「出本周自测题」。
 > 时长为前端背景的**真实预估**，⚠️ = 2.5h 以上重任务日。
 
+## 文件地图（所有产出放这里，目录已建好）
+
+| 路径 | 用途 |
+|------|------|
+| `daily/YYYY-MM-DD.md` | 每日日志（模板在 `daily/template.md`） |
+| `notes/glossary.md` | 术语表（已建好，含 5 条例句，照着格式加） |
+| `notes/cases/` | 案例拆解（`README.md` 里有对象清单和写作模板） |
+| `notes/weekly-template.md` | 周复盘模板，复制为 `notes/weekly-XX.md` 使用 |
+| `notes/prompts.md` | Prompt 库（Day 11 创建，Day 18 起用） |
+| `projects/ai-lab/` | 旗舰项目代码（Day 4 初始化） |
+| `projects/ai-lab/docs/` | 项目文档（prd / tools / eval / product-doc，已建好索引） |
+| `.env` | 密钥（已建好，永不提交） |
+
+**新建文件的方法**：在 VS Code 左侧资源管理器右键对应文件夹 → 新建文件；或直接叫 Kimi 帮你建。
+
 ## 第 1 周（11/27–12/04）：认知 + 聊天应用
 
 - [x] **Day 1（11/27）**：环境准备 ✅
-- [ ] **Day 2（11/28）** 1h：1.5 倍速看完《58 个 AI 术语》(33min) → 建 `notes/glossary.md` 写 30 条
-  - 验收：30 条全是自己的话；当天 push
-- [ ] **Day 3（11/29）** 1h：读 AIPM-Wiki「00 学习路线」+「01 AI 基础」前 1/3
-  - 验收：3 条摘录进日志，各配 1 句自己的理解
-- [ ] **Day 4（11/30）** 1.5h：`create-next-app`（TS+Tailwind）→ API route 接 DeepSeek 非流式问答
-  - 验收：页面输入→显示回复；key 只在 `.env`；已 push
+- [ ] **Day 2（11/28）** 1h：
+  1. 打开 `D:\work\my\learning\notes\glossary.md`（已存在，含 5 条例句）
+  2. B站 1.5 倍速看《58 个 AI 术语》（UP：亚里今天也要AI，33 分钟）
+  3. 照表格格式，把视频里的术语用自己的话补进去，**累计 ≥30 条**（例句已占 5 条，再写 25 条）
+  4. 更新 `daily/2026-11-28.md`（复制 `daily/template.md` 改名）→ commit → push
+  - 验收：≥30 条全是自己的话（随机抽 3 条，如果和百科/视频原话雷同则重写）；当天已 push
+  - 加分（选做）：把术语表发给 DeepSeek 批改（Prompt 见 Kimi 对话），批评写进日志
+- [ ] **Day 3（11/29）** 1h：
+  1. 浏览器打开 [AIPM-Wiki 仓库](https://github.com/archlizheng/AIPM-Wiki) 读「00 学习路线」板块（GitHub 打不开就叫 Kimi 抓内容给你）
+  2. 再读「01 AI 基础知识」的前 1/3
+  3. 在 `daily/2026-11-29.md`（复制 `daily/template.md`）的「课程内容摘要」写 3 条摘录，格式：`原文观点 → 我的理解（≥1 句）`
+  4. 术语表顺手补 5 条 → commit → push
+  - 验收：3 条摘录都有"我的理解"部分；glossary 累计 ≥35 条
+- [ ] **Day 4（11/30）** 1.5h：
+  1. 在 `projects/ai-lab/` 目录下执行：`npx create-next-app@latest .`（选项：TS ✓ / ESLint ✓ / Tailwind ✓ / App Router ✓ / 其余默认）
+  2. `npm run dev` 打开 http://localhost:3000 确认默认页正常
+  3. 新建 `app/api/chat/route.ts`：服务端读 `.env` 的 `DEEPSEEK_API_KEY`，用 `openai` 包调 `deepseek-chat`（参考 Kimi 对话里验证过的 Python 代码，改成 TS；base_url 用 `https://api.deepseek.com`）
+  4. 首页加一个输入框 + 发送按钮 + 回复展示区，POST 到 `/api/chat`
+  5. `git add . && git commit -m "feat: Next.js初始化+DeepSeek接入" && git push`
+  - 验收：页面输入问题 → 显示完整回复；密钥不出现在前端代码/日志中；已 push
 - [ ] **Day 5（12/01）** 2h⚠️：ReadableStream 转发 SSE 流式输出 + 多轮对话气泡 UI
   - 验收：逐字渲染；连续追问 5 轮上下文连贯
 - [ ] **Day 6（12/02）** 2h：案例拆解 ×5（ChatGPT / Cursor / Perplexity / 豆包 / Midjourney），三段式：解决什么问题/技术方案/商业模式
